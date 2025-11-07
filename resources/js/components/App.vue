@@ -1,24 +1,31 @@
 <template>
-    <h1>Мои заметки</h1>
+    <div class="container mx-auto text-center">
+        <h1 class="text-3xl my-4">Мои заметки</h1>
 
-    <h4>Создание заметки:</h4>
-    <div>
-        <input v-model="noteTitle" type="text" placeholder="Имя заметки">
+        <h4 class="text-xl">Создание заметки:</h4>
+        <div>
+            <input class="my-2 border border-solid border-green-800 text-indigo-400 rounded-lg px-4 py-2 focus:shadow-outline  transition-colors duration-150"
+                v-model="noteTitle" type="text" placeholder="Имя заметки">
+        </div>
+
+        <div>
+            <input 
+                class="my-2 border border-solid border-green-800 text-indigo-400 rounded-lg px-4 py-2 focus:shadow-outline  transition-colors duration-150"
+                v-model="noteBody" type="text" placeholder="Описание">
+        </div>
+
+        <div>
+            <button
+                class="text-white cursor-pointer bg-indigo-700 text-indigo-400 rounded-lg px-6 py-2 focus:shadow-outline hover:bg-indigo-800 transition-colors duration-150"
+                @click="createNote">сохранить</button>
+        </div>
+
+
+        <h4 class="text-xl my-4">Список заметок:</h4>
+        <ul>
+            <li class="py-2" v-for="note in notes">{{ note.title }} <button class="border p-[5px] rounded-lg cursor-pointer" @click="deleteNote(note.id)">удалить</button></li>
+        </ul>
     </div>
-
-    <div>
-        <input v-model="noteBody" type="text" placeholder="Описание">
-    </div>
-
-    <div>
-        <button @click="createNote">сохранить</button>
-    </div>
-
-
-    <h4>Список заметок:</h4>
-    <ul>
-        <li v-for="note in notes">{{ note.title }} <button @click="deleteNote(note.id)">удалить</button></li>
-    </ul>
 </template>
 
 <script setup lang="ts">
